@@ -1,0 +1,137 @@
+name: Docker image (GHCR)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Aucune permission par défaut ; accordées au niveau du job uniquement.
+permissions: {}
+
+concurrency:
+  group: docker-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  IMAGE: ghcr.io/dam824/portfolio
+  PLATFORM: linux/arm64
+  LOCAL_TAG: portfolio:ci
+
+jobs:
+  build-test-publish:
+    name: Vérifier, tester et publier (linux/arm64)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read   # checkout
+      packages: write  # push vers GHCR
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # ---------- Vérifications du code ----------
+      - name: Setup Node.js 22
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: npm ci
+        run: npm ci --no-fund
+
+      - name: npm audit (high et plus)
+        run: npm audit --audit-level=high
+
+      - name: Lint
+        run: npm run lint
+
+      # ---------- Build ARM64 local (sans publication) ----------
+      - name: Setup QEMU (arm64)
+        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+        with:
+          platforms: arm64
+
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Métadonnées de l'image
+        id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          images: ${{ env.IMAGE }}
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=sha,format=long,prefix=
+
+      # Aucun secret ni build-arg : RESEND_API_KEY n'est lu qu'à l'exécution.
+      - name: Build (chargé localement pour test)
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: ./Dockerfile
+          platforms: ${{ env.PLATFORM }}
+          load: true
+          push: false
+          tags: ${{ env.LOCAL_TAG }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha,scope=portfolio-arm64
+          cache-to: type=gha,scope=portfolio-arm64,mode=max
+
+      # ---------- Test de démarrage + healthcheck ----------
+      - name: Test de démarrage et healthcheck (ARM64)
+        run: |
+          set -euo pipefail
+          arch=$(docker image inspect "$LOCAL_TAG" --format '{{.Architecture}}')
+          echo "Architecture de l'image : $arch"
+          test "$arch" = "arm64"
+
+          user=$(docker run --rm --platform "$PLATFORM" --entrypoint id "$LOCAL_TAG" -un)
+          echo "Utilisateur d'exécution : $user"
+          test "$user" != "root"
+
+          # Démarrage SANS clé Resend
+          docker run -d --name smoke --platform "$PLATFORM" -p 3000:3000 "$LOCAL_TAG"
+          trap 'docker logs smoke || true; docker rm -f smoke >/dev/null 2>&1 || true' EXIT
+
+          status=starting
+          for _ in $(seq 1 60); do
+            status=$(docker inspect -f '{{.State.Health.Status}}' smoke)
+            [ "$status" = "healthy" ] && break
+            [ "$(docker inspect -f '{{.State.Running}}' smoke)" = "true" ] || { echo "Le conteneur s'est arrêté"; exit 1; }
+            sleep 5
+          done
+          echo "Healthcheck : $status"
+          test "$status" = "healthy"
+
+          for path in / /api/sitemap /robots.txt /contact.vcf; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:3000$path")
+            echo "GET $path -> $code"
+            test "$code" = "200"
+          done
+
+          # Sans configuration Resend, l'API doit refuser proprement (aucune clé dans l'image)
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json' \
+            -d '{"email":"ci@example.com","subject":"ci","message":"ci"}' http://127.0.0.1:3000/api/send)
+          echo "POST /api/send (sans clé) -> $code"
+          test "$code" = "500"
+
+      # ---------- Publication (uniquement si tout ce qui précède a réussi) ----------
+      - name: Connexion à GHCR
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publication sur GHCR
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: ./Dockerfile
+          platforms: ${{ env.PLATFORM }}
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha,scope=portfolio-arm64
