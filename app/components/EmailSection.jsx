@@ -16,6 +16,7 @@ const EmailSection = () => {
             email: e.target.email.value,
             subject: e.target.subject.value,
             message: e.target.message.value,
+            website: e.target.website.value,
         };
         const JSONdata = JSON.stringify(data);
         const endpoint = "/api/send";
@@ -68,6 +69,11 @@ const EmailSection = () => {
         </div>
  <div>
             <form className='flex flex-col' onSubmit={handleSubmit}>
+                {/* Honeypot anti-spam : hors écran, ignoré par le clavier et les lecteurs d'écran */}
+                <div aria-hidden="true" className='absolute -left-[10000px] top-auto w-px h-px overflow-hidden'>
+                    <label htmlFor="website">Ne pas remplir ce champ</label>
+                    <input type="text" id="website" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
+                </div>
                 <div className='mb-6'>
                 <label htmlFor="email" type="email" className='text-white block mb-2 text-sm font-medium'>
                     Votre email
@@ -77,6 +83,7 @@ const EmailSection = () => {
                 type="email" 
                 id="email" 
                 required
+                maxLength={254}
                 className='bg-[#18191E] border border-[#33353F] placeholder-[#9CA2A9] text-gray-100 text-sm rounded-lg block w-full p-2.5' 
                 placeholder="votre@email.com"
                 />
@@ -90,6 +97,7 @@ const EmailSection = () => {
                 type="text" 
                 id="subject" 
                 required
+                maxLength={150}
                 className='bg-[#18191E] border border-[#33353F] placeholder-[#9CA2A9] text-gray-100 text-sm rounded-lg block w-full p-2.5' 
                 placeholder="Sujet de votre message"
                 />
@@ -104,6 +112,7 @@ const EmailSection = () => {
                     <textarea
                     name="message"
                     id="message"
+                    maxLength={5000}
                     className='bg-[#18191E] border border-[#33353F] placeholder-[#9CA2A9] text-gray-100 text-sm rounded-lg block w-full p-2.5'
                     placeholder='Votre Message ...'
                     />

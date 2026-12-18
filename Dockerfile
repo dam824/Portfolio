@@ -31,6 +31,9 @@ RUN addgroup -S -g 1001 nodejs && adduser -S -u 1001 -G nodejs nextjs
 COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+# Garde IP cliente chargé avant le serveur (cf. lib/client-ip-guard.cjs)
+COPY --from=builder --chown=nextjs:nodejs /app/lib/client-ip-guard.cjs ./lib/client-ip-guard.cjs
+ENV NODE_OPTIONS="--require /app/lib/client-ip-guard.cjs"
 
 USER nextjs
 EXPOSE 3000
