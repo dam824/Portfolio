@@ -1,14 +1,18 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-const fromEmail = process.env.FROM_EMAIL;
+// Instanciation à la demande : la clé n'est lue qu'à l'exécution,
+// ce qui permet de builder (ex. image Docker) sans exposer RESEND_API_KEY.
+let resend;
+const getResend = () => (resend ??= new Resend(process.env.RESEND_API_KEY));
 
 export async function POST(req, res) {
+    const fromEmail = process.env.FROM_EMAIL;
     const { email, subject, message }= await req.json();
     console.log(email,)
+    const client = getResend();
   try {
-    const data = await resend.emails.send({
+    const data = await client.emails.send({
       from: fromEmail,
       to: ["contact@damiendagory.fr", email],
       subject: subject ,
