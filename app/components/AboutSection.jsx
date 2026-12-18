@@ -69,7 +69,7 @@ Un site, c’est bien. Un site rapide, optimisé et visible sur Google, c’est 
 
 Plus qu’un métier, c’est un défi quotidien : repousser les limites du web et du référencement pour des résultats concrets.
                     </p>
-                <div className='flex flex-row justify-start mt-8'>
+                <div className='flex flex-row flex-wrap md:flex-nowrap justify-start mt-8'>
                     <TabButton
                      selectTab={()=> handleTabChange('compétences')}
                      active={tab==='compétences'}

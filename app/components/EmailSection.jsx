@@ -7,6 +7,8 @@ import Image from 'next/image';
 
 const EmailSection = () => {
     const [emailSubmitted, setEmailSubmitted] = useState(false);
+    const [errorMessage, setErrorMessage] = useState("");
+    const [isSending, setIsSending] = useState(false);
 
       const handleSubmit = async (e) => {
         e.preventDefault();
@@ -28,12 +30,21 @@ const EmailSection = () => {
         body: JSONdata,
         }
 
-        const response = await fetch(endpoint, options);
-        const resData = await response.json();
-        console.log(resData);
-        if(response.status === 200){
-            console.log('message sent');
-            setEmailSubmitted(true);
+        setEmailSubmitted(false);
+        setErrorMessage("");
+        setIsSending(true);
+        try {
+            const response = await fetch(endpoint, options);
+            const resData = await response.json().catch(() => ({}));
+            if (response.ok) {
+                setEmailSubmitted(true);
+            } else {
+                setErrorMessage(resData.error || "L'envoi du message a échoué. Merci de réessayer plus tard.");
+            }
+        } catch {
+            setErrorMessage("Impossible de contacter le serveur. Vérifiez votre connexion et réessayez.");
+        } finally {
+            setIsSending(false);
         }
       };
 
@@ -99,6 +110,7 @@ const EmailSection = () => {
                 </div>
                 <button
                 type="submit"
+                disabled={isSending}
                 className='bg-purple-500 hover:bg-purple-600 text-white font-medium py-2.5  px-5 rounded-lg w-full'
                 >
                     Laisser un message
@@ -107,6 +119,13 @@ const EmailSection = () => {
                     emailSubmitted && (
                         <p className='text-green-500 text-sm mt-2'>
                             Email envoyé
+                        </p>
+                    )
+                }
+                {
+                    errorMessage && (
+                        <p className='text-red-500 text-sm mt-2' role='alert'>
+                            {errorMessage}
                         </p>
                     )
                 }
