@@ -35,6 +35,8 @@ COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/lib/client-ip-guard.cjs ./lib/client-ip-guard.cjs
 ENV NODE_OPTIONS="--require /app/lib/client-ip-guard.cjs"
 
+RUN mkdir -p /data/cv && chown nextjs:nodejs /data/cv
+ENV CV_DIR=/data/cv
 USER nextjs
 EXPOSE 3000
 

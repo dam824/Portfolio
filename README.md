@@ -34,3 +34,30 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+
+## Gestion des CV
+
+Sur le serveur, générer un mot de passe avec `openssl rand -hex 32` et le conserver
+dans le gestionnaire de mots de passe et le fichier .env du déploiement
+(`CV_ADMIN_PASSWORD=...`). Utiliser HTTPS. Fusionner les clés suivantes dans la
+configuration Compose existante en gardant le nom réel du service et ses autres réglages.
+
+```yaml
+services:
+  portfolio:
+    environment:
+      CV_ADMIN_PASSWORD: ${CV_ADMIN_PASSWORD:?Mot de passe CV manquant}
+    volumes:
+      - portfolio_cv:/data/cv
+volumes:
+  portfolio_cv:
+```
+
+Après publication de l’image, exécuter `docker compose pull portfolio` puis
+`docker compose up -d portfolio`. Le volume doit être accessible en écriture
+par l’UID 1001. Ne pas supprimer ce volume lors des mises à jour.
+
+Dans /admin/cv, choisir Full Stack ou WordPress, vérifier le PDF et cliquer
+sur Publier. Les PDF sont publics sur /cv et /cv/wordpress. Le premier utilise
+public/CV/Damien.pdf en l’absence d’upload. Le second renvoie 404 avant publication.
+Seule la dernière version de chaque upload est conservée. Sauvegarder le volume.

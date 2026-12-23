@@ -25,3 +25,5 @@ yarn-error.log*
 Dockerfile
 .dockerignore
 README.md
+
+.cv-data
