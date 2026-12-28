@@ -41,3 +41,13 @@ next-env.d.ts
 !.env.example
 
 .cv-data/
+*.env
+*.key
+**/secrets/
+**/__pycache__/
+*.pyc
+/deploy/data/
+/deploy/state*
+/deploy/allowed_signers
+/deploy/*.lock
+/portfolio-release*

@@ -1,0 +1,11 @@
+[Unit]
+Description=Check for signed portfolio releases every 150 seconds
+
+[Timer]
+OnBootSec=45s
+OnUnitInactiveSec=150s
+AccuracySec=5s
+Unit=portfolio-cd.service
+
+[Install]
+WantedBy=timers.target

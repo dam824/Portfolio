@@ -1,10 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  devIndicators: false,
   async rewrites() {
     return { beforeFiles: [
       { source: '/CV/Damien.pdf', destination: '/api/cv/fullstack' },
-      { source: '/cv', destination: '/api/cv/fullstack' },
-      { source: '/cv/:type', destination: '/api/cv/:type' },
     ] }
   },
   // Sortie autonome uniquement pour l'image Docker (NEXT_OUTPUT=standalone).

@@ -1,0 +1,48 @@
+# Fixed local template. Only the image digest and the deployment ID change.
+services:
+  portfolio:
+    image: "${APP_IMAGE:?missing image}"
+    pull_policy: never
+    container_name: portfolio
+    restart: unless-stopped
+    user: "1001:1001"
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    read_only: true
+    mem_limit: 768m
+    pids_limit: 160
+    cpus: 2
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+      - /app/.next/cache:uid=1001,gid=1001,size=128m
+    env_file:
+      - "${SOURCE_DIR:?missing project}/app/.env.local"
+    environment:
+      CV_DIR: /data/cv
+      PORTFOLIO_DEPLOYMENT: "${DEPLOYMENT_ID:-0}"
+    volumes:
+      - type: bind
+        source: ./data
+        target: /data/cv
+        bind:
+          create_host_path: false
+    ports:
+      - "${LAN_IP:?missing private address}:3000:3000"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/api/sitemap"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  cloudflared:
+    image: "${TUNNEL_IMAGE:?missing tunnel}"
+    pull_policy: never
+    container_name: portfolio-cloudflared
+    restart: unless-stopped
+    network_mode: "service:portfolio"
+    env_file:
+      - "${SOURCE_DIR:?missing project}/cloudflare.env"
+    command: tunnel --no-autoupdate --protocol http2 run
+    depends_on:
+      - portfolio

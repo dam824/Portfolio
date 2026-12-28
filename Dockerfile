@@ -20,7 +20,10 @@ RUN npm run build
 # ---------- 3. Exécution ----------
 FROM node:22-alpine AS runner
 WORKDIR /app
-ENV NODE_ENV=production \
+ARG PORTFOLIO_REVISION
+LABEL org.opencontainers.image.revision=$PORTFOLIO_REVISION
+ENV PORTFOLIO_REVISION=$PORTFOLIO_REVISION \
+    NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     PORT=3000 \
     HOSTNAME=0.0.0.0

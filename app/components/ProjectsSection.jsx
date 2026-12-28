@@ -8,8 +8,6 @@ import { motion, useInView } from "framer-motion";
 const projectsData = [
     {
         id: 1,
-        title: "Quick-Parking",
-        description: "Projet Quick-parking",
         image:"/images/projects/quick-parking.png",
         tag: ['Tous mes projets', 'Web'],
         gitUrl: "/",
@@ -17,8 +15,6 @@ const projectsData = [
     },
     {
         id: 2,
-        title: "Nova-groupe",
-        description: "Projet Nova-groupe",
         image:"/images/projects/novagroupe.png",
         tag: ['Tous mes projets', 'Web'],
         gitUrl: "/",
@@ -26,8 +22,6 @@ const projectsData = [
     },
     {
         id: 3,
-        title: "SMR",
-        description: "Projet SMR",
         image:"/images/projects/smr.png",
         tag: ['Tous mes projets', 'Web'],
         gitUrl: "/",
@@ -35,8 +29,6 @@ const projectsData = [
     },
     {
         id: 4,
-        title: "So Delicious",
-        description: "Projet So Delicious",
         image:"/images/projects/so-delicious.png",
         tag: ['Tous mes projets', 'E-commerce'],
         gitUrl: "https://gitlab.com/dam824/sodelicious",
@@ -44,8 +36,6 @@ const projectsData = [
     },
     {
         id: 5,
-        title: "Pangolins",
-        description: "Projet Pangolin",
         image:"/images/projects/pangolin.png",
         tag: ['Tous mes projets', 'API'],
         gitUrl: "https://github.com/dam824/friend-network",
@@ -53,8 +43,6 @@ const projectsData = [
     },
     {
         id: 6,
-        title: "Site Vitrine",
-        description: "Projet Site Vitrine",
         image:"/images/projects/kconcept.png",
         tag: ['Tous mes projets', 'Site Vitrine'],
         gitUrl: "/",
@@ -62,8 +50,6 @@ const projectsData = [
     },
     {
         id: 7,
-        title: "Site Vitrine",
-        description: "Projet Site Vitrine",
         image:"/images/projects/europbots.png",
         tag: ['Tous mes projets', 'Site Vitrine'],
         gitUrl: "/",
@@ -71,8 +57,6 @@ const projectsData = [
     },
     {
         id: 8,
-        title: "Site Vitrine",
-        description: "Projet Site Vitrine",
         image:"/images/projects/azul.png",
         tag: ['Tous mes projets', 'Site Vitrine'],
         gitUrl: "/",
@@ -80,8 +64,6 @@ const projectsData = [
     },
     {
         id: 9,
-        title: "Site Vitrine",
-        description: "Projet Site Vitrine",
         image:"/images/projects/harmonia.png",
         tag: ['Tous mes projets', 'Site Vitrine'],
         gitUrl: "/",
@@ -89,8 +71,6 @@ const projectsData = [
     },
     {
         id: 10,
-        title: "Site Vitrine",
-        description: "Projet Site Vitrine",
         image:"/images/projects/prometal.png",
         tag: ['Tous mes projets', 'Site Vitrine'],
         gitUrl: "/",
@@ -98,8 +78,6 @@ const projectsData = [
     },
     {
         id: 11,
-        title: "Sass",
-        description: "Projet Sass",
         image:"/images/projects/nanterre-dom.png",
         tag: ['Tous mes projets', 'Sass'],
         gitUrl: "https://github.com/dam824/nanterre-dom-tool",
@@ -108,7 +86,7 @@ const projectsData = [
    
 ]
 
-const ProjectsSection = ({ imgUrl, title, description }) => {
+const ProjectsSection = ({ texts }) => {
     
     const [tag, setTag] = useState ("Tous mes projets");
     const ref = useRef(null);
@@ -130,7 +108,7 @@ const ProjectsSection = ({ imgUrl, title, description }) => {
   return (
    <section id="projects">
     <h2 className='text-center text-4xl font-bold text-white mt-4mb-8 md:mb-12'>
-        Mes projets
+        {texts.projectsTitle}
     </h2>
     <div className='text-white flex flex-row flex-wrap md:flex-nowrap justify-center items-center gap-2 py-6'>
       <ProjectTag 
@@ -167,8 +145,8 @@ const ProjectsSection = ({ imgUrl, title, description }) => {
         >
           <ProjectCard
             key={project.id}
-            title={project.title}
-            description={project.description}
+            title={texts[`project${project.id}Title`]}
+            description={texts[`project${project.id}Description`]}
             imgUrl={project.image}
             gitUrl={project.gitUrl}
             previewUrl={project.previewUrl}

@@ -1,0 +1,97 @@
+.bo {
+  --primary:#5744dc; --ink:#191a2d; --sub:#686e82; --line:#e4e6ee;
+  --surface:#f7f8fb; --violet:#604ee8; --mint:#15aaa2;
+  min-height:100dvh; color:var(--ink); background:var(--surface);
+  font-size:14px; letter-spacing:-.015em; line-height:1.55;
+  -webkit-font-smoothing:antialiased; font-variant-numeric:tabular-nums;
+}
+.bo :is(button,a,select,input):focus-visible {outline:3px solid #968aff;outline-offset:3px}
+.bo :is(button,a,select) {transition:background .16s,color .16s,border-color .16s}
+.bo button:disabled {opacity:.5; cursor:default}
+.bo-shell {display:grid;grid-template-columns:232px minmax(0,1fr)}
+.bo-rail {height:100dvh;position:sticky;top:0;display:flex;flex-direction:column;background:#fff;border-right:1px solid var(--line);padding:0 16px 16px;overflow:auto}
+.bo-row,.bo-session,.bo-bar,.bo-title,.bo-tools,.bo-crumb,.bo-brand,.bo-nav,.bo-between {display:flex;align-items:center}
+.bo-row,.bo-title,.bo-between {justify-content:space-between;gap:14px}
+.bo-rail .bo-row {min-height:84px;padding:0 10px}
+.bo-brand {gap:10px;font-size:23px;letter-spacing:-.06em;font-weight:750}
+.bo-brand svg {width:34px;color:var(--primary)}
+.bo-brand span span {color:var(--primary)}
+.bo-caption {margin:29px 14px 12px;color:#818698;font-size:10.5px;text-transform:uppercase;letter-spacing:.105em;font-weight:650}
+.bo-rail nav {display:grid;gap:5px;margin-bottom:32px}
+.bo-rail nav a {display:flex;align-items:center;gap:13px;border-radius:9px;padding:12px 14px;line-height:20px;font-weight:500;color:#50576a}
+.bo-rail nav a svg {width:20px;stroke-width:1.7}
+.bo-rail nav a:hover,.bo-icon:hover:not(:disabled) {background:#f6f7fa;color:var(--ink)}
+.bo-rail nav a[aria-current] {background:#f0edff;color:#5140d2;font-weight:640}
+.bo-rail nav a[aria-current] svg {stroke-width:2}
+.bo-session {margin-top:auto;border-top:1px solid var(--line);padding:18px 2px 4px;gap:10px;font-size:13px;font-weight:620;line-height:1.5}
+.bo-session small {display:block;color:var(--sub);font-size:12px;font-weight:420}
+.bo-avatar {width:36px;height:36px;border-radius:50%;overflow:hidden;background:#e6e2fc}
+.bo-avatar img {transform:scale(1.43) translateY(3%)}
+.bo-session .bo-icon,.bo-bar .bo-btn {margin-left:auto}
+.bo-icon {flex:none;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;color:var(--sub)}
+.bo-icon svg {width:19px;stroke-width:1.7}
+.bo-bar {height:68px;padding:0 clamp(20px,3vw,52px);background:white;border-bottom:1px solid var(--line);gap:10px}
+.bo-crumb {gap:11px;font-size:13px;color:var(--sub);font-weight:480}
+.bo-crumb svg {width:17px}
+.bo-crumb svg:nth-child(2) {color:#a6aabb;width:13px}
+.bo-crumb b {color:var(--ink);font-weight:570}
+.bo-btn,.bo-select {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;border:1px solid #dbdee7;border-radius:9px;background:#fff;padding:0 13px;color:#343849;font-size:13px;font-weight:530;box-shadow:0 1px 2px #10182808;white-space:nowrap;cursor:pointer}
+.bo-btn svg,.bo-select svg {width:17px;stroke-width:1.7}
+.bo-btn:hover:not(:disabled),.bo-select:hover {background:#fafaff;border-color:#c3c6d6}
+.bo-btn.primary {color:white;background:var(--primary);border-color:#503ed5}
+.bo-btn.primary:hover:not(:disabled) {background:#4430bd}
+.bo-bar .bo-btn {min-height:34px}
+.bo-bar .bo-btn svg {width:15px}
+.bo-main {max-width:1512px;margin:0 auto;padding:32px clamp(20px,3vw,52px) 60px}
+.bo-title {margin-bottom:26px;flex-wrap:wrap}
+.bo-title h1,.bo-login h1 {font-size:28px;line-height:1.3;font-weight:690;letter-spacing:-.045em}
+.bo-title p,.bo-login p {margin-top:5px;font-size:14px;color:var(--sub)}
+.bo-tools {flex-wrap:wrap;gap:10px}
+.bo-panel {background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 2px 4px #20265403;min-width:0}
+.bo-panel h2 {font-size:16px;font-weight:640;letter-spacing:-.028em;line-height:1.45}
+.bo-login {min-height:100dvh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 35%,#eae6ff,transparent 58%)}
+.bo-login form {width:min(410px,100%);padding:clamp(22px,6vw,38px);box-shadow:0 18px 54px #2018460d}
+.bo-login h1 {margin-top:36px;font-size:25px}
+.bo-login label {display:block;font-weight:540;margin:28px 0 7px;font-size:13px}
+.bo-password {border-radius:9px;border:1px solid #d6d7e1;display:flex;align-items:center;padding:4px 5px 4px 12px;gap:9px}
+.bo-password:focus-within {box-shadow:0 0 0 3px #eeebff;border-color:#8473ff}
+.bo-password>svg {width:18px;flex-shrink:0;color:var(--sub)}
+.bo-password input {width:100%;min-width:0;outline:none!important}
+.bo-login .bo-btn {margin:20px 0;width:100%;height:43px}
+.bo-login a {display:block;text-align:center;font-size:13px;color:var(--sub)}
+.bo .bo-error {color:#b33338;font-size:13px;margin:12px 0}
+.bo-toggle,.bo-scrim {display:none}
+@media(max-width:1120px){
+  .bo-shell {grid-template-columns:212px minmax(0,1fr)}
+  .bo-rail {padding-inline:10px}
+  .bo-main,.bo-bar {padding-inline:22px}
+}
+@media(max-width:960px){
+  .bo-shell {display:block}
+  .bo-rail {position:fixed;left:0;top:0;width:250px;z-index:101;display:none;padding-inline:16px}
+  .bo-rail.open {display:flex}
+  .bo-scrim {display:block;position:fixed;inset:0;background:#10132b55;z-index:100}
+  .bo-toggle {display:inline-grid}
+  .bo-bar {height:60px;padding-left:14px}
+}
+@media(max-width:650px){
+  .bo-main {padding:24px 16px 48px}
+  .bo-title {margin-bottom:20px}
+  .bo-title h1 {font-size:25px}
+  .bo-title p {font-size:13px}
+  .bo-tools {gap:7px}
+  .bo-bar {padding:0 16px 0 8px;gap:6px}
+  .bo-crumb {gap:6px;font-size:12px}
+  .bo-crumb svg:first-child {display:none}
+  .bo-btn,.bo-select {font-size:12px;padding:0 10px;gap:6px}
+  .bo-login input {font-size:16px}
+}
+.bo-demo {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;font-size:12px;color:#5843b8;background:#eeebff;border-radius:9px;margin:-6px 0 18px;padding:8px 14px}
+.bo-demo a {text-decoration:underline}
+.bo-login .bo-local {text-align:center;border-top:1px solid var(--line);padding:14px 0}
+.bo-login .bo-local .bo-btn {margin:0 0 12px}
+.bo-login .bo-local .bo-row .bo-btn {margin:0;width:auto;height:36px}
+.bo-login .bo-local .bo-row {margin-bottom:14px;font-size:13px}
+.bo-login .bo-local code {display:block;background:var(--surface);padding:9px 5px;margin:12px 0;font-size:12px;overflow-wrap:anywhere;user-select:all}
+.bo-login .bo-local a {color:var(--primary);font-weight:550}
+.bo-login .bo-local p,.bo-login #password-hint {font-size:12px}
