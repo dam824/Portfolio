@@ -1,0 +1,42 @@
+.bo-docs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.bo-doc {padding:26px;--accent:var(--primary);--light:#f0edff}
+.bo-doc.wordpress {--accent:#0f938a;--light:#e0f7f4}
+.bo-docname,.bo-share,.bo-docpath {display:flex;align-items:center;gap:12px}
+.bo-docname span {width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--light);color:var(--accent)}
+.bo-docname svg {width:22px;stroke-width:1.9}
+.bo-docname h2 {font-size:18px}
+.bo-state {font-size:12px;font-weight:550;padding:4px 10px;background:#f0f2f6;color:#656b7a;border-radius:20px;white-space:nowrap}
+.bo-state.published {color:#127451;background:#e6f8ef}
+.bo-state::before {content:'';display:inline-block;width:6px;height:6px;background:currentColor;border-radius:50%;margin-right:6px;vertical-align:2px}
+.bo-docpath {margin:25px 0 16px;justify-content:space-between;font-size:13px;color:var(--sub)}
+.bo-docpath span:first-child {font-weight:550;color:var(--ink);font-size:15px}
+.bo-share {gap:8px;flex-wrap:wrap}
+.bo-drop {width:100%;margin-top:24px;padding:38px 12px;border:1px dashed #cbd0df;border-radius:12px;background:#fafbfe;display:grid;justify-items:center;gap:6px;color:var(--sub);font-size:13px}
+.bo-drop:hover,.bo-drop.dragging {border-color:var(--accent);background:var(--light)}
+.bo-drop>* {pointer-events:none}
+.bo-drop b {font-weight:600;color:var(--ink);font-size:15px}
+.bo-drop u {color:var(--accent);text-underline-offset:2px}
+.bo-drop svg {width:26px;color:var(--accent);margin-bottom:6px}
+.bo-drop small {font-size:12px}
+.bo-doc-note,.bo-doc p {margin-top:16px;color:var(--sub);font-size:13px;overflow-wrap:anywhere}
+.bo-doc p:empty {display:none}
+.bo-preview {width:min(760px,94%);max-height:92dvh;margin:auto;color:var(--ink)}
+.bo-preview[open] {display:flex;flex-direction:column}
+.bo-preview::backdrop {background:#15173588}
+.bo-preview .bo-between {padding:16px 22px}
+.bo-preview .bo-between>* {min-width:0}
+.bo-preview p {margin:0}
+.bo-pages {background:#e8eaf1;overflow:auto;overscroll-behavior:contain;padding:12px;min-height:100px}
+.bo-pages canvas {width:100%;height:auto;margin-bottom:8px}
+@media(max-width:1100px){
+  .bo-docs {gap:14px}
+  .bo-doc {padding:18px}
+  .bo-docname {gap:8px}
+  .bo-docname h2 {font-size:16px}
+}
+@media(max-width:760px){
+  .bo-docs {grid-template-columns:1fr}
+  .bo-preview>.bo-between:last-child {flex-wrap:wrap}
+  .bo-drop {padding:22px 10px}
+  .bo-state {font-size:11px;padding:4px 8px}
+}

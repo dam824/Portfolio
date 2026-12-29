@@ -4,7 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { TypeAnimation } from 'react-type-animation';
 
-const HeaderSection = () => {
+import { lines } from '@/lib/wording.mjs'
+
+const HeaderSection = ({ texts }) => {
     return (
     <section className="lg:py-16">
         <div className="grid grid-cols-1 sm:grid-cols-12">
@@ -16,47 +18,26 @@ const HeaderSection = () => {
             >
                 <h1 className='text-white mb-4 text-4xl sm:text-5xl lg:text-8xl lg:leading-normal font-extrabold'>
                     <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600">
-                        Salut moi c&apos;est{" "} Damien
+                        {texts.greeting}
                     </span>
                     <br />
                     <TypeAnimation
-                    sequence={[
-                    // Same substring at the start will only be typed out once, initially
-                    'UX Designer',
-                    1000, // wait 1s before replacing 
-                    'Développeur',
-                    1000,
-                    'Designer',
-                    1000,
-                    'Gamer',
-                    1000
-                     ]}
+                    sequence={lines(texts.roles).flatMap(role => [role, 1000])}
                      wrapper="span"
                      speed={50}
                     repeat={Infinity}
                     />
                 </h1>
-                    <p className="text-[#ADB7BE] text-base sm:text-lg mb-6 lg:text-xl">
-                    J’accompagne les entrepreneurs et entreprises du Val-d’Oise dans la création de sites vitrines, e-commerce et plateformes SaaS sur mesure.
-                    <br />
-<br />SEO & visibilité : soyez en tête des recherches !<br />
-Un site web, c’est bien. Un site qui attire des clients, c’est mieux. J’optimise chaque ligne de code pour que votre entreprise se démarque sur Google et gagne en visibilité dans votre région.
-<br /><br />
-Audit & conformité web : protégez votre investissement<br />
-Je vérifie que votre site respecte les standards SEO, la vitesse de chargement et les obligations RGPD. Pas de mauvaise surprise, votre projet est entre de bonnes mains.
-<br /><br />
-Next.js, Symfony, WordPress… Peu importe la techno, le but est simple : un site performant, un référencement qui cartonne.
-<br /><br />
-Besoin d’un site qui génère du business ou d’un audit SEO précis ? Contactez-moi et boostons votre visibilité dès maintenant !
-
-                    </p> 
+                <p className="text-[#ADB7BE] text-base sm:text-lg mb-6 lg:text-xl whitespace-pre-line">
+                    {texts.intro}
+                </p>
                 <div>
                     <Link
                     href="/contact.vcf"
                     download="contact.vcf"
                     className="px-6 inline-block py-3 w-full sm:w-fit rounded-full mr-4 bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 hover:bg-slate-200 text-white"
                     >
-                    Ajouter Contact
+                    {texts.contactButton}
                     </Link>
                     <a
                     href="/cv"
@@ -65,7 +46,7 @@ Besoin d’un site qui génère du business ou d’un audit SEO précis ? Contac
                     rel="noopener noreferrer"
                     >
                      <span className="block bg-[#121212] hover:bg-slate-800 rounded-full px-5 py-2">
-                     Voir mon CV (PDF)
+                     {texts.cvButton}
                      </span>   
                     </a>
                 </div>      

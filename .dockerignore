@@ -27,3 +27,14 @@ Dockerfile
 README.md
 
 .cv-data
+**/*.env
+**/.env*
+**/secrets
+**/*.pem
+**/*.key
+**/__pycache__
+deploy
+docs
+tests
+.github
+portfolio-release*

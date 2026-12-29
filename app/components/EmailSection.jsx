@@ -5,7 +5,7 @@ import LinkedinIcon from "../../public/linkedin-icon.svg";
 import Link from 'next/link';
 import Image from 'next/image';
 
-const EmailSection = () => {
+const EmailSection = ({ texts }) => {
     const [emailSubmitted, setEmailSubmitted] = useState(false);
     const [errorMessage, setErrorMessage] = useState("");
     const [isSending, setIsSending] = useState(false);
@@ -53,11 +53,8 @@ const EmailSection = () => {
     <section className='grid md:grid-cols-2 my-12 md:my-12 py-24 gap-4 relative 'id='contact'>
         <div className='bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-purple-900 to-transparent rounded-full h-80 w-80 z-0 blur-lg absolute top-3/4 -left-4 transform -translate-x-1/2 -translate-1/2'></div> 
 <div className='z-10'>
-            <h5 className='text-xl font-bold text-white my-2'> Me contacter</h5>
-            <p className='text-[#ADB7BE] mb-4 max-w-md'>
-                {""}
-                Vous avez une idée de projet à concrétiser ? Besoin de conseil pour organiser et développer vos concepts ? N&apos;hésitez pas à me contacter. Je serai ravi de mettre à profit mon expertise et ma créativité pour transformer vos idées en réalités. Ensemble, explorons les possibilités et donnons vie à vos projets
-            </p>
+            <h5 className='text-xl font-bold text-white my-2'>{texts.contactTitle}</h5>
+            <p className='text-[#ADB7BE] mb-4 max-w-md whitespace-pre-line'>{texts.contactText}</p>
             <div className='socials flex flex-row gap-2'>
                 <Link href="https://github.com/dam824">
                       <Image src={GithubIcon} alt="Github Icon"></Image>
@@ -122,7 +119,7 @@ const EmailSection = () => {
                 disabled={isSending}
                 className='bg-purple-500 hover:bg-purple-600 text-white font-medium py-2.5  px-5 rounded-lg w-full'
                 >
-                    Laisser un message
+                    {texts.sendButton}
                 </button>
                 {
                     emailSubmitted && (
